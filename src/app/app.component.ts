@@ -6,23 +6,8 @@ import { RickMortyService } from './services/rick-morty.service';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  template: `<router-outlet/>`
 })
 export class AppComponent {
-
-  title = 'completionist-test';
-  private api = inject(RickMortyService);
-
-  constructor() {
-    // ver lista de personajes
-    this.api.getRandomCharacter().subscribe(data => {
-      console.log('CHARACTERS:', data);
-    });
-
-    // ver personaje random
-    this.api.getRandomCharacter().subscribe(data => {
-      console.log('RANDOM CHARACTER:', data);
-    });
-  }
 }
+

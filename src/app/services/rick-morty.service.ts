@@ -1,18 +1,22 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../enviroments/environment';
+import { Observable } from 'rxjs';
+import { Character } from '../core/models/character';
 
 @Injectable({ providedIn: 'root' })
 export class RickMortyService {
 
   private http = inject(HttpClient);
-  private api = 'https://rickandmortyapi.com/api/character';
+  private api = environment.api;
 
-  getCharacters() {
-    return this.http.get(this.api);
-  }
 
-  getRandomCharacter() {
-    const id = Math.floor(Math.random() * 826) + 1;
-    return this.http.get(`${this.api}/${id}`);
-  }
+
+getRandomCharacters(count: number = 20): Observable<Character[]> {
+  const ids = Array.from({ length: count }, () =>
+    Math.floor(Math.random() * 826) + 1
+  );
+
+  return this.http.get<Character[]>(`${this.api}/${ids.join(',')}`);
+}
 }
